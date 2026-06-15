@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
-<title>Lapidra ‚Äî Cadastro em Lote</title>
-<!-- Gera√ß√£o do Excel no navegador (sem servidor). S√≥ usado na hora de baixar. -->
+<title>Lapidra — Cadastro em Lote</title>
+<!-- Geração do Excel no navegador (sem servidor). Só usado na hora de baixar. -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js" defer></script>
 <style>
   :root{--bg:#0f1115;--card:#171a21;--line:#262b36;--ink:#f4f6fb;--mut:#9aa3b2;--acc:#10b981;--acc2:#34d399;--warn:#f59e0b;--danger:#ef4444;--gold:#d8b15a}
@@ -59,63 +59,63 @@
 <div class="toast" id="toast"></div>
 <div class="wrap">
 
-  <!-- IN√çCIO -->
+  <!-- INÍCIO -->
   <section id="scInicio">
-    <h1>Lapidra ¬∑ <span class="gold">Cadastro em Lote</span></h1>
-    <p class="mut">Tire foto, escolha o tipo e o peso. No fim, baixe o Excel ‚Äî tudo no seu aparelho.</p>
+    <h1>Lapidra · <span class="gold">Cadastro em Lote</span></h1>
+    <p class="mut">Tire foto, escolha o tipo e o peso. No fim, baixe o Excel — tudo no seu aparelho.</p>
 
     <div class="card hide" id="meusLotes"></div>
 
     <div class="card">
-      <h1 style="font-size:15px;margin-bottom:10px">Come√ßar um lote novo</h1>
+      <h1 style="font-size:15px;margin-bottom:10px">Começar um lote novo</h1>
       <label>Fornecedor</label>
       <input id="fFornecedor" placeholder="Nome do fornecedor" autocomplete="off" />
       <div class="row" style="margin-top:12px">
-        <div style="flex:1"><label>Prata paga ‚Äî R$/g</label><input id="fCusto" inputmode="decimal" placeholder="ex: 18,93" /></div>
-        <div style="flex:1"><label>Prata venda ‚Äî R$/g</label><input id="fVenda" inputmode="decimal" placeholder="ex: 40,00" /></div>
+        <div style="flex:1"><label>Prata paga — R$/g</label><input id="fCusto" inputmode="decimal" placeholder="ex: 18,93" /></div>
+        <div style="flex:1"><label>Prata venda — R$/g</label><input id="fVenda" inputmode="decimal" placeholder="ex: 40,00" /></div>
       </div>
       <label style="margin-top:12px">Origem</label>
       <select id="fOrigem"><option value="nacional">Nacional</option><option value="importado">Importado</option></select>
-      <button class="btn" style="margin-top:16px" id="btnNovoLote">Come√ßar lote ‚ñ∏</button>
+      <button class="btn" style="margin-top:16px" id="btnNovoLote">Começar lote ▸</button>
     </div>
-    <p class="mut" style="text-align:center">üîí Seus dados ficam s√≥ neste navegador. Baixe o Excel ao terminar o lote.</p>
+    <p class="mut" style="text-align:center">🔒 Seus dados ficam só neste navegador. Baixe o Excel ao terminar o lote.</p>
   </section>
 
   <!-- CAPTURA -->
   <section id="scCaptura" class="hide">
     <div class="top">
-      <div class="counter"><span id="cnt">0</span><small id="loteInfo">‚Äî</small></div>
-      <div class="topbtns"><button class="pill" id="btnExcel">‚¨á Excel</button><button class="pill" id="btnSair">Sair</button></div>
+      <div class="counter"><span id="cnt">0</span><small id="loteInfo">—</small></div>
+      <div class="topbtns"><button class="pill" id="btnExcel">⬇ Excel</button><button class="pill" id="btnSair">Sair</button></div>
     </div>
     <div class="card" style="padding:10px">
       <div class="shoot" id="shoot">
-        <div class="cam">üì∑</div><div class="mut">Toque para fotografar a pe√ßa</div>
+        <div class="cam">📷</div><div class="mut">Toque para fotografar a peça</div>
         <input type="file" accept="image/*" capture="environment" id="file" />
         <button class="redo hide" id="redo" type="button">Refazer</button>
       </div>
     </div>
     <div class="card">
-      <label>Tipo da pe√ßa</label>
+      <label>Tipo da peça</label>
       <div class="grid" id="tiposComuns"></div>
-      <div class="more"><button class="btn ghost" id="btnMais" type="button">Mais tipos‚Ä¶</button></div>
+      <div class="more"><button class="btn ghost" id="btnMais" type="button">Mais tipos…</button></div>
       <div class="grid hide" id="tiposMais" style="margin-top:8px"></div>
     </div>
     <div class="card">
       <div class="row">
         <div style="flex:1.4"><label>Peso (gramas)</label><input id="fPeso" inputmode="decimal" enterkeyhint="done" placeholder="0,00" /><div class="hintwarn hide" id="pesoWarn"></div></div>
-        <div style="flex:1"><label>Quantidade</label><div class="qty"><button type="button" id="qtdMenos">‚àí</button><input id="fQtd" inputmode="numeric" value="1" /><button type="button" id="qtdMais">+</button></div></div>
+        <div style="flex:1"><label>Quantidade</label><div class="qty"><button type="button" id="qtdMenos">−</button><input id="fQtd" inputmode="numeric" value="1" /><button type="button" id="qtdMais">+</button></div></div>
       </div>
     </div>
-    <label class="mut" style="margin:2px 4px">√öltimas pe√ßas (toque pra apagar)</label>
+    <label class="mut" style="margin:2px 4px">Últimas peças (toque pra apagar)</label>
     <div class="thumbs" id="thumbs"></div>
   </section>
 </div>
-<div class="savebar hide" id="savebar"><div class="inner"><button class="btn" id="btnSalvar" disabled>Salvar e pr√≥xima ‚ñ∏</button></div></div>
+<div class="savebar hide" id="savebar"><div class="inner"><button class="btn" id="btnSalvar" disabled>Salvar e próxima ▸</button></div></div>
 
 <script>
 const $=(s)=>document.querySelector(s);
 
-// ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ IndexedDB (sem depend√™ncias) ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ
+// ───────────────────────── IndexedDB (sem dependências) ─────────────────────────
 const DB='lapidra-cadastro', VER=1;
 function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB,VER);
   r.onupgradeneeded=()=>{const db=r.result;
@@ -128,10 +128,10 @@ async function all(store){const db=await openDB();return new Promise((res,rej)=>
 async function byLote(loteId){const db=await openDB();return new Promise((res,rej)=>{const r=db.transaction('pecas').objectStore('pecas').index('loteId').getAll(loteId);r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error);});}
 async function del(store,key){const db=await openDB();return new Promise((res,rej)=>{const t=db.transaction(store,'readwrite');t.objectStore(store).delete(key);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);});}
 
-// ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ helpers de dom√≠nio ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ
+// ───────────────────────── helpers de domínio ─────────────────────────
 const TIPOS_VALIDOS=['anel','alianca','brinco','colar','corrente','gargantilha','pulseira','bracelete','pingente','relogio','tornozeleira','piercing','conjunto','broche','tiara'];
 const COMUNS=['anel','alianca','brinco','corrente','pingente','pulseira'];
-const LABEL={anel:'Anel',alianca:'Alian√ßa',brinco:'Brinco',colar:'Colar',corrente:'Corrente',gargantilha:'Gargant.',pulseira:'Pulseira',bracelete:'Bracelete',pingente:'Pingente',relogio:'Rel√≥gio',tornozeleira:'Tornoz.',piercing:'Piercing',conjunto:'Conjunto',broche:'Broche',tiara:'Tiara',outro:'Outro'};
+const LABEL={anel:'Anel',alianca:'Aliança',brinco:'Brinco',colar:'Colar',corrente:'Corrente',gargantilha:'Gargant.',pulseira:'Pulseira',bracelete:'Bracelete',pingente:'Pingente',relogio:'Relógio',tornozeleira:'Tornoz.',piercing:'Piercing',conjunto:'Conjunto',broche:'Broche',tiara:'Tiara',outro:'Outro'};
 const FAIXA={anel:[0.5,15],alianca:[0.5,15],brinco:[0.3,20],colar:[2,90],corrente:[2,90],gargantilha:[2,90],pulseira:[3,90],bracelete:[5,110],pingente:[0.3,30],relogio:[10,250],tornozeleira:[2,50],piercing:[0.1,6],conjunto:[1,150],broche:[1,40],tiara:[3,90],outro:[0.02,500]};
 
 const round2=(n)=>(n==null||!Number.isFinite(n))?null:Math.round(n*100)/100;
@@ -139,24 +139,24 @@ const custoPeca=(p,r)=>(!Number.isFinite(p)||!Number.isFinite(r))?null:round2(p*
 const vendaPeca=(p,r)=>(!Number.isFinite(p)||!Number.isFinite(r))?null:round2(p*r);
 const capitalizar=(s)=>{const t=String(s||'');return t.charAt(0).toUpperCase()+t.slice(1);};
 const fmtPeso=(n)=>Number.isFinite(n)?String(n).replace('.',','):'';
-function slugLote(l){const b=String(l.fornecedorNome||'lote').normalize('NFD').replace(/[ÃÄ-ÕØ]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim().split(' ')[0]||'LOTE';return b.slice(0,10);}
+function slugLote(l){const b=String(l.fornecedorNome||'lote').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim().split(' ')[0]||'LOTE';return b.slice(0,10);}
 function codigoLote(l,seq){return slugLote(l)+'-'+String(seq).padStart(3,'0');}
-function normalizarTipo(t){const x=String(t||'').toLowerCase().normalize('NFD').replace(/[ÃÄ-ÕØ]/g,'').trim();return TIPOS_VALIDOS.includes(x)?x:(x||'outro');}
+function normalizarTipo(t){const x=String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();return TIPOS_VALIDOS.includes(x)?x:(x||'outro');}
 function uid(pref){const d=new Date(),p=(n,l=2)=>String(n).padStart(l,'0');return pref+'-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+'-'+Math.random().toString(16).slice(2,8);}
 const blobToDataUrl=(b)=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b);});
 
-// ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ gera√ß√£o do Excel (no navegador) ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ
+// ───────────────────────── geração do Excel (no navegador) ─────────────────────────
 const COLUNAS=[
-  {h:'C√≥digo',k:'codigo',w:14},{h:'Descri√ß√£o',k:'descricao',w:28},{h:'Qtd',k:'quantidade',w:8},
-  {h:'Custo',k:'custo',w:14},{h:'Pre√ßo de Venda',k:'venda',w:16},{h:'Foto',k:'foto',w:16},
+  {h:'Código',k:'codigo',w:14},{h:'Descrição',k:'descricao',w:28},{h:'Qtd',k:'quantidade',w:8},
+  {h:'Custo',k:'custo',w:14},{h:'Preço de Venda',k:'venda',w:16},{h:'Foto',k:'foto',w:16},
   {h:'Peso (g)',k:'pesoG',w:12},{h:'Prata paga (R$/g)',k:'rsCusto',w:16},{h:'Prata vender (R$/g)',k:'rsVenda',w:18},
   {h:'Custo total',k:'custoTotal',w:14},{h:'Fornecedor',k:'fornecedor',w:22},{h:'Tipo',k:'tipo',w:14}];
 const COL_FOTO=COLUNAS.findIndex(c=>c.k==='foto');
 
 async function gerarExcel(lote, pecas){
-  if(typeof ExcelJS==='undefined'){ alert('A biblioteca do Excel n√£o carregou (precisa de internet na 1¬™ vez). Conecte e tente de novo.'); return; }
-  const wb=new ExcelJS.Workbook(); wb.creator='Lapidra ‚Äî Cadastro em Lote';
-  const ws=wb.addWorksheet('Pe√ßas');
+  if(typeof ExcelJS==='undefined'){ alert('A biblioteca do Excel não carregou (precisa de internet na 1ª vez). Conecte e tente de novo.'); return; }
+  const wb=new ExcelJS.Workbook(); wb.creator='Lapidra — Cadastro em Lote';
+  const ws=wb.addWorksheet('Peças');
   ws.columns=COLUNAS.map(c=>({header:c.h,key:c.k,width:c.w}));
   ws.getRow(1).font={bold:true}; ws.views=[{state:'frozen',ySplit:1}];
   for(let i=0;i<pecas.length;i++){
@@ -178,13 +178,13 @@ async function gerarExcel(lote, pecas){
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 
-// ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ feedback ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ
+// ───────────────────────── feedback ─────────────────────────
 let actx;
 function unlockAudio(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();}catch{}}
 function beep(){try{unlockAudio();const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);o.type='sine';o.frequency.value=880;const t=actx.currentTime;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.35,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+0.14);o.start(t);o.stop(t+0.15);}catch{}}
-function feedback(n){beep();if(navigator.vibrate)navigator.vibrate(35);const f=$('#flash');f.classList.add('on');setTimeout(()=>f.classList.remove('on'),90);const t=$('#toast');t.textContent='‚úì Pe√ßa '+n;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),700);}
+function feedback(n){beep();if(navigator.vibrate)navigator.vibrate(35);const f=$('#flash');f.classList.add('on');setTimeout(()=>f.classList.remove('on'),90);const t=$('#toast');t.textContent='✓ Peça '+n;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),700);}
 
-// ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ compress√£o da foto ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ
+// ───────────────────────── compressão da foto ─────────────────────────
 async function comprimir(file){
   let bmp; try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'});}catch{bmp=await createImageBitmap(file);}
   const max=1280,esc=Math.min(1,max/Math.max(bmp.width,bmp.height));
@@ -194,7 +194,7 @@ async function comprimir(file){
   return {blob,url:URL.createObjectURL(blob)};
 }
 
-// ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ estado + telas ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ
+// ───────────────────────── estado + telas ─────────────────────────
 const state={lote:null,foto:null,tipo:null,total:0};
 
 async function carregarInicio(){
@@ -204,13 +204,13 @@ async function carregarInicio(){
   box.classList.remove('hide');
   let html='<h1 style="font-size:15px;margin-bottom:6px">Meus lotes</h1>';
   for(const l of lotes){const n=(await byLote(l.id)).length;
-    html+=`<div class="loteitem"><div><div>${l.fornecedorNome||'(sem nome)'}</div><div class="mut">${n} pe√ßa(s)</div></div>
+    html+=`<div class="loteitem"><div><div>${l.fornecedorNome||'(sem nome)'}</div><div class="mut">${n} peça(s)</div></div>
       <div style="display:flex;gap:6px"><button class="mini" data-cont="${l.id}">Continuar</button>
-      <button class="mini" data-xls="${l.id}">‚¨á Excel</button><button class="mini" data-del="${l.id}">üóë</button></div></div>`;}
+      <button class="mini" data-xls="${l.id}">⬇ Excel</button><button class="mini" data-del="${l.id}">🗑</button></div></div>`;}
   box.innerHTML=html;
   box.querySelectorAll('[data-cont]').forEach(b=>b.onclick=()=>abrirLote(b.dataset.cont));
   box.querySelectorAll('[data-xls]').forEach(b=>b.onclick=async()=>{const l=await get('lotes',b.dataset.xls);await gerarExcel(l,await byLote(l.id));});
-  box.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(confirm('Apagar este lote e suas pe√ßas?')){for(const p of await byLote(b.dataset.del))await del('pecas',p.id);await del('lotes',b.dataset.del);carregarInicio();}});
+  box.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(confirm('Apagar este lote e suas peças?')){for(const p of await byLote(b.dataset.del))await del('pecas',p.id);await del('lotes',b.dataset.del);carregarInicio();}});
 }
 
 function montarTipos(){
@@ -223,7 +223,7 @@ function escolherTipo(t){state.tipo=t;document.querySelectorAll('.tipo').forEach
 async function abrirLote(id){
   state.lote=await get('lotes',id); state.total=(await byLote(id)).length;
   $('#scInicio').classList.add('hide');$('#scCaptura').classList.remove('hide');$('#savebar').classList.remove('hide');
-  $('#loteInfo').textContent=`${state.lote.fornecedorNome} ¬∑ pago R$${state.lote.rsCustoPorGrama}/g ¬∑ venda R$${state.lote.rsVendaPorGrama}/g`;
+  $('#loteInfo').textContent=`${state.lote.fornecedorNome} · pago R$${state.lote.rsCustoPorGrama}/g · venda R$${state.lote.rsVendaPorGrama}/g`;
   $('#cnt').textContent=state.total; montarTipos(); resetPeca(); carregarThumbs();
 }
 function resetPeca(){
@@ -238,16 +238,16 @@ function validar(){
   $('#btnSalvar').disabled=!(state.foto&&state.tipo&&peso>0);
   const w=$('#pesoWarn');
   if(state.tipo&&peso>0){const[lo,hi]=FAIXA[state.tipo]||FAIXA.outro;
-    if(peso<lo||peso>hi){w.textContent=`‚ö† ${peso}g √© incomum para ${LABEL[state.tipo]} (esperado ${lo}‚Äì${hi}g). Confira.`;w.classList.remove('hide');}else w.classList.add('hide');}
+    if(peso<lo||peso>hi){w.textContent=`⚠ ${peso}g é incomum para ${LABEL[state.tipo]} (esperado ${lo}–${hi}g). Confira.`;w.classList.remove('hide');}else w.classList.add('hide');}
   else w.classList.add('hide');
 }
 async function carregarThumbs(){
   const pecas=(await byLote(state.lote.id)).sort((a,b)=>a.criadoEm<b.criadoEm?-1:1).slice(-6).reverse();
-  $('#thumbs').innerHTML=pecas.map(p=>`<div class="thumb" data-id="${p.id}">${p.foto?`<img src="${URL.createObjectURL(p.foto)}"/>`:''}<div class="x">‚úï</div><div class="tag">${LABEL[p.tipo]||p.tipo} ${String(p.pesoG).replace('.',',')}g</div></div>`).join('');
-  $('#thumbs').querySelectorAll('.thumb').forEach(el=>el.onclick=async()=>{if(confirm('Apagar esta pe√ßa?')){await del('pecas',el.dataset.id);state.total=Math.max(0,state.total-1);$('#cnt').textContent=state.total;carregarThumbs();}});
+  $('#thumbs').innerHTML=pecas.map(p=>`<div class="thumb" data-id="${p.id}">${p.foto?`<img src="${URL.createObjectURL(p.foto)}"/>`:''}<div class="x">✕</div><div class="tag">${LABEL[p.tipo]||p.tipo} ${String(p.pesoG).replace('.',',')}g</div></div>`).join('');
+  $('#thumbs').querySelectorAll('.thumb').forEach(el=>el.onclick=async()=>{if(confirm('Apagar esta peça?')){await del('pecas',el.dataset.id);state.total=Math.max(0,state.total-1);$('#cnt').textContent=state.total;carregarThumbs();}});
 }
 
-// ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ eventos ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ
+// ───────────────────────── eventos ─────────────────────────
 $('#btnNovoLote').onclick=async()=>{
   unlockAudio();
   const fornecedorNome=$('#fFornecedor').value.trim();
@@ -268,7 +268,7 @@ $('#btnSalvar').onclick=async()=>{
   const peso=parseFloat(($('#fPeso').value||'').replace(',','.'));
   if(!(peso>0)||!state.tipo||!state.foto)return;
   const[lo,hi]=FAIXA[state.tipo]||FAIXA.outro;
-  if((peso<lo||peso>hi)&&!confirm(`${peso}g √© incomum para ${LABEL[state.tipo]}. Salvar mesmo assim?`))return;
+  if((peso<lo||peso>hi)&&!confirm(`${peso}g é incomum para ${LABEL[state.tipo]}. Salvar mesmo assim?`))return;
   $('#btnSalvar').disabled=true;
   try{
     await put('pecas',{id:uid('peca'),loteId:state.lote.id,criadoEm:new Date().toISOString(),tipo:normalizarTipo(state.tipo),pesoG:peso,quantidade:parseInt($('#fQtd').value)||1,foto:state.foto.blob});
