@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<title>Lapidra ‚Äî Cadastro em Lote</title>
+<!-- Gera√ß√£o do Excel no navegador (sem servidor). S√≥ usado na hora de baixar. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js" defer></script>
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--line:#262b36;--ink:#f4f6fb;--mut:#9aa3b2;--acc:#10b981;--acc2:#34d399;--warn:#f59e0b;--danger:#ef4444;--gold:#d8b15a}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  .wrap{max-width:560px;margin:0 auto;padding:12px 14px 120px}
+  h1{font-size:17px;margin:0;font-weight:700}
+  .gold{color:var(--gold)} .mut{color:var(--mut);font-size:13px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+  label{display:block;font-size:13px;color:var(--mut);margin:0 0 6px}
+  input,select{width:100%;background:#0c0e12;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:14px;font-size:17px;outline:none}
+  input:focus,select:focus{border-color:var(--acc)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:16px;font-size:17px;font-weight:700;color:#06281d;background:var(--acc);cursor:pointer}
+  .btn:active{transform:translateY(1px)} .btn[disabled]{opacity:.4}
+  .btn.sec{background:#222834;color:var(--ink);border:1px solid var(--line)}
+  .btn.ghost{background:transparent;color:var(--mut);border:1px solid var(--line);font-weight:600}
+  .row{display:flex;gap:10px} .hide{display:none!important}
+  .top{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg),var(--bg) 70%,transparent);padding:8px 0 6px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .counter{font-size:30px;font-weight:800;line-height:1;color:var(--acc2)} .counter small{display:block;font-size:11px;color:var(--mut);font-weight:600}
+  .topbtns{display:flex;gap:8px}
+  .pill{font-size:12px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#1b2029;color:var(--ink);font-weight:600}
+  .shoot{position:relative;border:2px dashed #3a4150;border-radius:18px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0c0e12;overflow:hidden}
+  .shoot.has{border-style:solid;border-color:var(--acc)} .shoot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .shoot .cam{font-size:46px} .shoot input{position:absolute;inset:0;opacity:0}
+  .redo{position:absolute;right:10px;bottom:10px;background:#000a;border:1px solid #fff3;color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;z-index:2}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .tipo{padding:14px 6px;border-radius:12px;border:1px solid var(--line);background:#1b2029;color:var(--ink);font-size:15px;font-weight:600;text-align:center}
+  .tipo.on{background:var(--acc);color:#06281d;border-color:var(--acc)} .more{margin-top:8px;text-align:center}
+  .qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .qty button{width:54px;height:54px;font-size:24px;background:#1b2029;color:var(--ink);border:0}
+  .qty input{text-align:center;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:0}
+  .hintwarn{color:var(--warn);font-size:13px;margin-top:6px}
+  .thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
+  .thumb{position:relative;flex:0 0 auto;width:62px;height:62px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .thumb .x{position:absolute;top:0;right:0;background:#000a;color:#fff;font-size:12px;width:20px;height:20px;display:flex;align-items:center;justify-content:center;border-bottom-left-radius:8px}
+  .thumb .tag{position:absolute;bottom:0;left:0;right:0;background:#000a;color:#fff;font-size:9px;text-align:center;padding:1px}
+  .savebar{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:14px;z-index:9}
+  .savebar .inner{max-width:560px;margin:0 auto}
+  .flash{position:fixed;inset:0;background:var(--acc);opacity:0;pointer-events:none;z-index:50;transition:opacity .08s}
+  .flash.on{opacity:.5}
+  .toast{position:fixed;left:50%;top:24%;transform:translateX(-50%);background:#06281d;color:#d1fae5;border:1px solid var(--acc);padding:10px 16px;border-radius:12px;font-weight:700;z-index:60;opacity:0;transition:opacity .15s}
+  .toast.on{opacity:1}
+  .loteitem{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .loteitem:last-child{border-bottom:0}
+  .mini{font-size:12px;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:#1b2029;color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<div class="flash" id="flash"></div>
+<div class="toast" id="toast"></div>
+<div class="wrap">
+
+  <!-- IN√çCIO -->
+  <section id="scInicio">
+    <h1>Lapidra ¬∑ <span class="gold">Cadastro em Lote</span></h1>
+    <p class="mut">Tire foto, escolha o tipo e o peso. No fim, baixe o Excel ‚Äî tudo no seu aparelho.</p>
+
+    <div class="card hide" id="meusLotes"></div>
+
+    <div class="card">
+      <h1 style="font-size:15px;margin-bottom:10px">Come√ßar um lote novo</h1>
+      <label>Fornecedor</label>
+      <input id="fFornecedor" placeholder="Nome do fornecedor" autocomplete="off" />
+      <div class="row" style="margin-top:12px">
+        <div style="flex:1"><label>Prata paga ‚Äî R$/g</label><input id="fCusto" inputmode="decimal" placeholder="ex: 18,93" /></div>
+        <div style="flex:1"><label>Prata venda ‚Äî R$/g</label><input id="fVenda" inputmode="decimal" placeholder="ex: 40,00" /></div>
+      </div>
+      <label style="margin-top:12px">Origem</label>
+      <select id="fOrigem"><option value="nacional">Nacional</option><option value="importado">Importado</option></select>
+      <button class="btn" style="margin-top:16px" id="btnNovoLote">Come√ßar lote ‚ñ∏</button>
+    </div>
+    <p class="mut" style="text-align:center">üîí Seus dados ficam s√≥ neste navegador. Baixe o Excel ao terminar o lote.</p>
+  </section>
+
+  <!-- CAPTURA -->
+  <section id="scCaptura" class="hide">
+    <div class="top">
+      <div class="counter"><span id="cnt">0</span><small id="loteInfo">‚Äî</small></div>
+      <div class="topbtns"><button class="pill" id="btnExcel">‚¨á Excel</button><button class="pill" id="btnSair">Sair</button></div>
+    </div>
+    <div class="card" style="padding:10px">
+      <div class="shoot" id="shoot">
+        <div class="cam">üì∑</div><div class="mut">Toque para fotografar a pe√ßa</div>
+        <input type="file" accept="image/*" capture="environment" id="file" />
+        <button class="redo hide" id="redo" type="button">Refazer</button>
+      </div>
+    </div>
+    <div class="card">
+      <label>Tipo da pe√ßa</label>
+      <div class="grid" id="tiposComuns"></div>
+      <div class="more"><button class="btn ghost" id="btnMais" type="button">Mais tipos‚Ä¶</button></div>
+      <div class="grid hide" id="tiposMais" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <div class="row">
+        <div style="flex:1.4"><label>Peso (gramas)</label><input id="fPeso" inputmode="decimal" enterkeyhint="done" placeholder="0,00" /><div class="hintwarn hide" id="pesoWarn"></div></div>
+        <div style="flex:1"><label>Quantidade</label><div class="qty"><button type="button" id="qtdMenos">‚àí</button><input id="fQtd" inputmode="numeric" value="1" /><button type="button" id="qtdMais">+</button></div></div>
+      </div>
+    </div>
+    <label class="mut" style="margin:2px 4px">√öltimas pe√ßas (toque pra apagar)</label>
+    <div class="thumbs" id="thumbs"></div>
+  </section>
+</div>
+<div class="savebar hide" id="savebar"><div class="inner"><button class="btn" id="btnSalvar" disabled>Salvar e pr√≥xima ‚ñ∏</button></div></div>
+
+<script>
+const $=(s)=>document.querySelector(s);
+
+// ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ IndexedDB (sem depend√™ncias) ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ
+const DB='lapidra-cadastro', VER=1;
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB,VER);
+  r.onupgradeneeded=()=>{const db=r.result;
+    if(!db.objectStoreNames.contains('lotes')) db.createObjectStore('lotes',{keyPath:'id'});
+    if(!db.objectStoreNames.contains('pecas')){const s=db.createObjectStore('pecas',{keyPath:'id'}); s.createIndex('loteId','loteId');}};
+  r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error);});}
+async function put(store,val){const db=await openDB();return new Promise((res,rej)=>{const t=db.transaction(store,'readwrite');t.objectStore(store).put(val);t.oncomplete=()=>res(val);t.onerror=()=>rej(t.error);});}
+async function get(store,key){const db=await openDB();return new Promise((res,rej)=>{const r=db.transaction(store).objectStore(store).get(key);r.onsuccess=()=>res(r.result||null);r.onerror=()=>rej(r.error);});}
+async function all(store){const db=await openDB();return new Promise((res,rej)=>{const r=db.transaction(store).objectStore(store).getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error);});}
+async function byLote(loteId){const db=await openDB();return new Promise((res,rej)=>{const r=db.transaction('pecas').objectStore('pecas').index('loteId').getAll(loteId);r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error);});}
+async function del(store,key){const db=await openDB();return new Promise((res,rej)=>{const t=db.transaction(store,'readwrite');t.objectStore(store).delete(key);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);});}
+
+// ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ helpers de dom√≠nio ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ
+const TIPOS_VALIDOS=['anel','alianca','brinco','colar','corrente','gargantilha','pulseira','bracelete','pingente','relogio','tornozeleira','piercing','conjunto','broche','tiara'];
+const COMUNS=['anel','alianca','brinco','corrente','pingente','pulseira'];
+const LABEL={anel:'Anel',alianca:'Alian√ßa',brinco:'Brinco',colar:'Colar',corrente:'Corrente',gargantilha:'Gargant.',pulseira:'Pulseira',bracelete:'Bracelete',pingente:'Pingente',relogio:'Rel√≥gio',tornozeleira:'Tornoz.',piercing:'Piercing',conjunto:'Conjunto',broche:'Broche',tiara:'Tiara',outro:'Outro'};
+const FAIXA={anel:[0.5,15],alianca:[0.5,15],brinco:[0.3,20],colar:[2,90],corrente:[2,90],gargantilha:[2,90],pulseira:[3,90],bracelete:[5,110],pingente:[0.3,30],relogio:[10,250],tornozeleira:[2,50],piercing:[0.1,6],conjunto:[1,150],broche:[1,40],tiara:[3,90],outro:[0.02,500]};
+
+const round2=(n)=>(n==null||!Number.isFinite(n))?null:Math.round(n*100)/100;
+const custoPeca=(p,r)=>(!Number.isFinite(p)||!Number.isFinite(r))?null:round2(p*r);
+const vendaPeca=(p,r)=>(!Number.isFinite(p)||!Number.isFinite(r))?null:round2(p*r);
+const capitalizar=(s)=>{const t=String(s||'');return t.charAt(0).toUpperCase()+t.slice(1);};
+const fmtPeso=(n)=>Number.isFinite(n)?String(n).replace('.',','):'';
+function slugLote(l){const b=String(l.fornecedorNome||'lote').normalize('NFD').replace(/[ÃÄ-ÕØ]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim().split(' ')[0]||'LOTE';return b.slice(0,10);}
+function codigoLote(l,seq){return slugLote(l)+'-'+String(seq).padStart(3,'0');}
+function normalizarTipo(t){const x=String(t||'').toLowerCase().normalize('NFD').replace(/[ÃÄ-ÕØ]/g,'').trim();return TIPOS_VALIDOS.includes(x)?x:(x||'outro');}
+function uid(pref){const d=new Date(),p=(n,l=2)=>String(n).padStart(l,'0');return pref+'-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+'-'+Math.random().toString(16).slice(2,8);}
+const blobToDataUrl=(b)=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b);});
+
+// ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ gera√ß√£o do Excel (no navegador) ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ
+const COLUNAS=[
+  {h:'C√≥digo',k:'codigo',w:14},{h:'Descri√ß√£o',k:'descricao',w:28},{h:'Qtd',k:'quantidade',w:8},
+  {h:'Custo',k:'custo',w:14},{h:'Pre√ßo de Venda',k:'venda',w:16},{h:'Foto',k:'foto',w:16},
+  {h:'Peso (g)',k:'pesoG',w:12},{h:'Prata paga (R$/g)',k:'rsCusto',w:16},{h:'Prata vender (R$/g)',k:'rsVenda',w:18},
+  {h:'Custo total',k:'custoTotal',w:14},{h:'Fornecedor',k:'fornecedor',w:22},{h:'Tipo',k:'tipo',w:14}];
+const COL_FOTO=COLUNAS.findIndex(c=>c.k==='foto');
+
+async function gerarExcel(lote, pecas){
+  if(typeof ExcelJS==='undefined'){ alert('A biblioteca do Excel n√£o carregou (precisa de internet na 1¬™ vez). Conecte e tente de novo.'); return; }
+  const wb=new ExcelJS.Workbook(); wb.creator='Lapidra ‚Äî Cadastro em Lote';
+  const ws=wb.addWorksheet('Pe√ßas');
+  ws.columns=COLUNAS.map(c=>({header:c.h,key:c.k,width:c.w}));
+  ws.getRow(1).font={bold:true}; ws.views=[{state:'frozen',ySplit:1}];
+  for(let i=0;i<pecas.length;i++){
+    const p=pecas[i];
+    const custo=custoPeca(p.pesoG,lote.rsCustoPorGrama), venda=vendaPeca(p.pesoG,lote.rsVendaPorGrama);
+    const custoTotal=custo!=null?round2(custo*p.quantidade):null;
+    const row=ws.addRow({codigo:codigoLote(lote,i+1),descricao:(capitalizar(p.tipo)+' '+fmtPeso(p.pesoG)+'g').trim(),quantidade:p.quantidade,custo,venda,foto:'',pesoG:p.pesoG,rsCusto:lote.rsCustoPorGrama,rsVenda:lote.rsVendaPorGrama,custoTotal,fornecedor:lote.fornecedorNome,tipo:p.tipo});
+    row.height=64;
+    for(const k of ['custo','venda','rsCusto','rsVenda','custoTotal']) row.getCell(k).numFmt='#,##0.00';
+    row.getCell('pesoG').numFmt='0.00';
+    if(p.foto){ try{ const dataUrl=await blobToDataUrl(p.foto); const ext=(p.foto.type||'').includes('png')?'png':'jpeg';
+      const id=wb.addImage({base64:dataUrl,extension:ext});
+      ws.addImage(id,{tl:{col:COL_FOTO+0.1,row:i+1+0.1},ext:{width:84,height:84},editAs:'oneCell'}); }catch(e){} }
+  }
+  const buf=await wb.xlsx.writeBuffer();
+  const blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='lapidra-'+slugLote(lote).toLowerCase()+'-'+lote.id.slice(-4)+'.xlsx';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+
+// ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ feedback ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ
+let actx;
+function unlockAudio(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();}catch{}}
+function beep(){try{unlockAudio();const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);o.type='sine';o.frequency.value=880;const t=actx.currentTime;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.35,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+0.14);o.start(t);o.stop(t+0.15);}catch{}}
+function feedback(n){beep();if(navigator.vibrate)navigator.vibrate(35);const f=$('#flash');f.classList.add('on');setTimeout(()=>f.classList.remove('on'),90);const t=$('#toast');t.textContent='‚úì Pe√ßa '+n;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),700);}
+
+// ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ compress√£o da foto ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ
+async function comprimir(file){
+  let bmp; try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'});}catch{bmp=await createImageBitmap(file);}
+  const max=1280,esc=Math.min(1,max/Math.max(bmp.width,bmp.height));
+  const w=Math.round(bmp.width*esc),h=Math.round(bmp.height*esc);
+  const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(bmp,0,0,w,h);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.72));
+  return {blob,url:URL.createObjectURL(blob)};
+}
+
+// ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ estado + telas ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ
+const state={lote:null,foto:null,tipo:null,total:0};
+
+async function carregarInicio(){
+  const lotes=(await all('lotes')).sort((a,b)=>a.criadoEm<b.criadoEm?1:-1);
+  const box=$('#meusLotes');
+  if(!lotes.length){box.classList.add('hide');return;}
+  box.classList.remove('hide');
+  let html='<h1 style="font-size:15px;margin-bottom:6px">Meus lotes</h1>';
+  for(const l of lotes){const n=(await byLote(l.id)).length;
+    html+=`<div class="loteitem"><div><div>${l.fornecedorNome||'(sem nome)'}</div><div class="mut">${n} pe√ßa(s)</div></div>
+      <div style="display:flex;gap:6px"><button class="mini" data-cont="${l.id}">Continuar</button>
+      <button class="mini" data-xls="${l.id}">‚¨á Excel</button><button class="mini" data-del="${l.id}">üóë</button></div></div>`;}
+  box.innerHTML=html;
+  box.querySelectorAll('[data-cont]').forEach(b=>b.onclick=()=>abrirLote(b.dataset.cont));
+  box.querySelectorAll('[data-xls]').forEach(b=>b.onclick=async()=>{const l=await get('lotes',b.dataset.xls);await gerarExcel(l,await byLote(l.id));});
+  box.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(confirm('Apagar este lote e suas pe√ßas?')){for(const p of await byLote(b.dataset.del))await del('pecas',p.id);await del('lotes',b.dataset.del);carregarInicio();}});
+}
+
+function montarTipos(){
+  $('#tiposComuns').innerHTML=COMUNS.map(t=>`<button class="tipo" data-t="${t}">${LABEL[t]}</button>`).join('');
+  $('#tiposMais').innerHTML=Object.keys(LABEL).filter(t=>!COMUNS.includes(t)).map(t=>`<button class="tipo" data-t="${t}">${LABEL[t]}</button>`).join('');
+  document.querySelectorAll('.tipo').forEach(b=>b.onclick=()=>escolherTipo(b.dataset.t));
+}
+function escolherTipo(t){state.tipo=t;document.querySelectorAll('.tipo').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#fPeso').focus();validar();}
+
+async function abrirLote(id){
+  state.lote=await get('lotes',id); state.total=(await byLote(id)).length;
+  $('#scInicio').classList.add('hide');$('#scCaptura').classList.remove('hide');$('#savebar').classList.remove('hide');
+  $('#loteInfo').textContent=`${state.lote.fornecedorNome} ¬∑ pago R$${state.lote.rsCustoPorGrama}/g ¬∑ venda R$${state.lote.rsVendaPorGrama}/g`;
+  $('#cnt').textContent=state.total; montarTipos(); resetPeca(); carregarThumbs();
+}
+function resetPeca(){
+  if(state.foto?.url)URL.revokeObjectURL(state.foto.url);
+  state.foto=null;state.tipo=null;
+  const sh=$('#shoot');sh.classList.remove('has');sh.querySelector('img')?.remove();$('#redo').classList.add('hide');
+  document.querySelectorAll('.tipo').forEach(b=>b.classList.remove('on'));
+  $('#fPeso').value='';$('#fQtd').value='1';$('#pesoWarn').classList.add('hide');validar();
+}
+function validar(){
+  const peso=parseFloat(($('#fPeso').value||'').replace(',','.'));
+  $('#btnSalvar').disabled=!(state.foto&&state.tipo&&peso>0);
+  const w=$('#pesoWarn');
+  if(state.tipo&&peso>0){const[lo,hi]=FAIXA[state.tipo]||FAIXA.outro;
+    if(peso<lo||peso>hi){w.textContent=`‚ö† ${peso}g √© incomum para ${LABEL[state.tipo]} (esperado ${lo}‚Äì${hi}g). Confira.`;w.classList.remove('hide');}else w.classList.add('hide');}
+  else w.classList.add('hide');
+}
+async function carregarThumbs(){
+  const pecas=(await byLote(state.lote.id)).sort((a,b)=>a.criadoEm<b.criadoEm?-1:1).slice(-6).reverse();
+  $('#thumbs').innerHTML=pecas.map(p=>`<div class="thumb" data-id="${p.id}">${p.foto?`<img src="${URL.createObjectURL(p.foto)}"/>`:''}<div class="x">‚úï</div><div class="tag">${LABEL[p.tipo]||p.tipo} ${String(p.pesoG).replace('.',',')}g</div></div>`).join('');
+  $('#thumbs').querySelectorAll('.thumb').forEach(el=>el.onclick=async()=>{if(confirm('Apagar esta pe√ßa?')){await del('pecas',el.dataset.id);state.total=Math.max(0,state.total-1);$('#cnt').textContent=state.total;carregarThumbs();}});
+}
+
+// ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ eventos ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ
+$('#btnNovoLote').onclick=async()=>{
+  unlockAudio();
+  const fornecedorNome=$('#fFornecedor').value.trim();
+  const rsCustoPorGrama=parseFloat(($('#fCusto').value||'').replace(',','.'));
+  const rsVendaPorGrama=parseFloat(($('#fVenda').value||'').replace(',','.'));
+  if(!fornecedorNome||!(rsCustoPorGrama>0)||!(rsVendaPorGrama>0)){alert('Preencha fornecedor, R$/g pago e R$/g de venda.');return;}
+  const lote={id:uid('lote'),criadoEm:new Date().toISOString(),fornecedorNome,rsCustoPorGrama,rsVendaPorGrama,origem:$('#fOrigem').value,status:'aberto'};
+  await put('lotes',lote); abrirLote(lote.id);
+};
+$('#file').onchange=async(e)=>{const file=e.target.files?.[0];if(!file)return;const sh=$('#shoot');sh.classList.add('has');
+  state.foto=await comprimir(file);let img=sh.querySelector('img');if(!img){img=document.createElement('img');sh.appendChild(img);}img.src=state.foto.url;$('#redo').classList.remove('hide');e.target.value='';validar();};
+$('#redo').onclick=(ev)=>{ev.stopPropagation();$('#file').click();};
+$('#btnMais').onclick=()=>$('#tiposMais').classList.toggle('hide');
+$('#fPeso').oninput=validar;
+$('#qtdMenos').onclick=()=>{const i=$('#fQtd');i.value=Math.max(1,(parseInt(i.value)||1)-1);};
+$('#qtdMais').onclick=()=>{const i=$('#fQtd');i.value=(parseInt(i.value)||1)+1;};
+$('#btnSalvar').onclick=async()=>{
+  const peso=parseFloat(($('#fPeso').value||'').replace(',','.'));
+  if(!(peso>0)||!state.tipo||!state.foto)return;
+  const[lo,hi]=FAIXA[state.tipo]||FAIXA.outro;
+  if((peso<lo||peso>hi)&&!confirm(`${peso}g √© incomum para ${LABEL[state.tipo]}. Salvar mesmo assim?`))return;
+  $('#btnSalvar').disabled=true;
+  try{
+    await put('pecas',{id:uid('peca'),loteId:state.lote.id,criadoEm:new Date().toISOString(),tipo:normalizarTipo(state.tipo),pesoG:peso,quantidade:parseInt($('#fQtd').value)||1,foto:state.foto.blob});
+    state.total++;$('#cnt').textContent=state.total;feedback(state.total);resetPeca();carregarThumbs();window.scrollTo({top:0,behavior:'smooth'});
+  }catch(err){alert('Erro ao salvar: '+err.message);$('#btnSalvar').disabled=false;}
+};
+$('#btnExcel').onclick=async()=>{await gerarExcel(state.lote,await byLote(state.lote.id));};
+$('#btnSair').onclick=()=>{$('#scCaptura').classList.add('hide');$('#savebar').classList.add('hide');$('#scInicio').classList.remove('hide');carregarInicio();};
+
+carregarInicio();
+</script>
+</body>
+</html>
